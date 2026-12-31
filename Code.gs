@@ -70,6 +70,11 @@ function sheetOf(name) {
   return sh;
 }
 
+function digits(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
+
+/* keep the number as text so a leading zero is not eaten by the sheet */
+function asText(v) { return "'" + String(v == null ? '' : v); }
+
 function appendRows(name, rows, acct) {
   if (!rows || !rows.length) return 0;
   const sh = sheetOf(name);
@@ -81,7 +86,7 @@ function appendRows(name, rows, acct) {
     const key = String(r[0] || '').toLowerCase();
     if (!key || existing.has(key)) return;
     existing.add(key);
-    out.push([r[0], r[1] || '', r[2] || '', r[3] || stamp, acct.name || '', acct.number || '']);
+    out.push([r[0], r[1] || '', r[2] || '', r[3] || stamp, acct.name || '', acct.number ? asText(acct.number) : '']);
   });
   if (out.length) sh.getRange(sh.getLastRow() + 1, 1, out.length, out[0].length).setValues(out);
   return out.length;
@@ -90,30 +95,30 @@ function appendRows(name, rows, acct) {
 function upsertAccount(acct) {
   if (!acct || !acct.name) return 0;
   const sh = sheetOf('accounts');
-  const numbers = column(sh, 2).map(function (v) { return String(v); });
-  const idx = numbers.indexOf(String(acct.number || ''));
+  const numbers = column(sh, 2).map(digits);
+  const idx = numbers.indexOf(digits(acct.number));
   const now = new Date();
   if (idx >= 0) {
     const row = idx + 2;
-    sh.getRange(row, 1, 1, 4).setValues([[acct.name, acct.number || '', sh.getRange(row, 3).getValue() || now, now]]);
+    sh.getRange(row, 1, 1, 4).setValues([[acct.name, asText(acct.number), sh.getRange(row, 3).getValue() || now, now]]);
     return 1;
   }
-  sh.appendRow([acct.name, acct.number || '', now, now]);
+  sh.appendRow([acct.name, asText(acct.number), now, now]);
   return 1;
 }
 
 function setProgress(name, acct, count, label) {
   if (!acct || !acct.name) return 0;
   const sh = sheetOf(name);
-  const numbers = column(sh, 2).map(function (v) { return String(v); });
-  const idx = numbers.indexOf(String(acct.number || ''));
+  const numbers = column(sh, 2).map(digits);
+  const idx = numbers.indexOf(digits(acct.number));
   const now = new Date();
   const value = Number(count || 0);
   if (idx >= 0) {
-    sh.getRange(idx + 2, 1, 1, 4).setValues([[acct.name, acct.number || '', value, now]]);
+    sh.getRange(idx + 2, 1, 1, 4).setValues([[acct.name, asText(acct.number), value, now]]);
     return value;
   }
-  sh.appendRow([acct.name, acct.number || '', value, now]);
+  sh.appendRow([acct.name, asText(acct.number), value, now]);
   return value;
 }
 
