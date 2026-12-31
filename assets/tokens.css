@@ -1,0 +1,62 @@
+:root {
+  /* colours — roles, from replica/design/tokens.json */
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --border: #ddd8cc;
+  --border-input: #7a7466;
+  --text: #1b1a17;
+  --text-muted: #5c574c;
+  --accent: #a34a0d;
+  --on-accent: #ffffff;
+  --danger: #a3251f;
+  --success: #1d6b45;
+
+  /* section hues — one per area, so the app reads as organised */
+  --c-lessons: #a34a0d;
+  --c-series: #9c2a56;
+  --c-typing: #0f6f6a;
+  --c-listen: #453aa4;
+  --c-words: #1d6b45;
+
+  /* type */
+  --font-sans: "Segoe UI", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fs-xs: 12px; --lh-xs: 16px;
+  --fs-sm: 14px; --lh-sm: 20px;
+  --fs-base: 16px; --lh-base: 24px;
+  --fs-lg: 20px; --lh-lg: 28px;
+  --fs-xl: 28px; --lh-xl: 34px;
+  --fs-display: 40px; --lh-display: 46px;
+
+  /* space, radius, shadow, motion */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(27,26,23,.06), 0 1px 3px rgba(27,26,23,.10);
+  --shadow-pop: 0 12px 32px rgba(27,26,23,.16);
+  --t-fast: 120ms; --t-base: 200ms; --ease: cubic-bezier(.2,.8,.2,1);
+  --maxw: 1040px;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1113;
+  --surface: #171a1d;
+  --surface-2: #21262a;
+  --border: #2b3136;
+  --border-input: #7b858c;
+  --text: #f1f3f4;
+  --text-muted: #a6b0b6;
+  --accent: #f0a868;
+  --on-accent: #1b1206;
+  --danger: #ff8a80;
+  --success: #74d99f;
+
+  --c-lessons: #f0a868;
+  --c-series: #f08fb0;
+  --c-typing: #5fd0c8;
+  --c-listen: #a99cf5;
+  --c-words: #74d99f;
+
+  --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 1px 3px rgba(0,0,0,.5);
+  --shadow-pop: 0 12px 32px rgba(0,0,0,.6);
+}
