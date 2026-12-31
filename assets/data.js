@@ -174,6 +174,9 @@ const SERIES = [
   }
 ];
 
+/* the Apps Script web app that writes to the Google Sheet */
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbz5YdTkTLhK38OxYgFBJ91eWBap5bdKkIbU9FqawkdtcVvsYWTygHisYjwgObT8zRhAkA/exec";
+
 const BRAND = {
   name: "جملة",
   latin: "Gumla",
