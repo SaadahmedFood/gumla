@@ -588,7 +588,10 @@ function paintAccountChip() {
 
 function accountPayload() {
   const a = App.state.account;
-  return a && a.name ? { name: a.name, number: String(a.number || "") } : { name: "", number: "" };
+  if (!a || !a.name) return { name: "", number: "" };
+  /* the sheet keeps the number as a plain number, so send the same shape it stores */
+  const digits = String(a.number || "").replace(/\D/g, "").replace(/^0+/, "");
+  return { name: a.name, number: digits };
 }
 
 let syncTimer = null;
