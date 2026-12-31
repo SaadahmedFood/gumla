@@ -28,6 +28,54 @@ const TABS = {
   progress_sentences: ['الاسم', 'الرقم', 'جمل ذاكرها', 'آخر تحديث']
 };
 
+/**
+ * إصلاح مرة واحدة: يخلي عمود الرقم نص (عشان الصفر اللي في الأول ميتشالش)،
+ * ويصلّح الأرقام القديمة، ويشيل الصفوف المكررة في أوراق التقدم والأكونتات.
+ * شغّله من المحرّر مرة واحدة: اختار setup من القائمة واضغط تشغيل.
+ */
+function setup() {
+  const book = ss();
+  const cols = { accounts: 2, progress_words: 2, progress_sentences: 2, words: 6, sentences: 6 };
+  Object.keys(cols).forEach(function (name) {
+    const sh = book.getSheetByName(name);
+    if (!sh) return;
+    const col = cols[name];
+    sh.getRange(1, col, sh.getMaxRows(), 1).setNumberFormat('@');
+    const last = sh.getLastRow();
+    if (last < 2) return;
+    const range = sh.getRange(2, col, last - 1, 1);
+    const fixed = range.getValues().map(function (r) {
+      let d = digits(r[0]);
+      if (!d) return [''];
+      if (d.length === 10) d = '0' + d;
+      return [asText(d)];
+    });
+    range.setValues(fixed);
+  });
+  ['accounts', 'progress_words', 'progress_sentences'].forEach(dedupeByNumber);
+  return 'done';
+}
+
+function dedupeByNumber(name) {
+  const sh = ss().getSheetByName(name);
+  if (!sh) return;
+  const last = sh.getLastRow();
+  if (last < 3) return;
+  const rows = sh.getRange(2, 1, last - 1, 4).getValues();
+  const seen = {};
+  const keep = [];
+  rows.forEach(function (r, i) {
+    const key = digits(r[1]) || ('row' + i);
+    seen[key] = i;
+  });
+  rows.forEach(function (r, i) {
+    const key = digits(r[1]) || ('row' + i);
+    if (seen[key] === i) keep.push(r);
+  });
+  sh.getRange(2, 1, rows.length, 4).clearContent();
+  if (keep.length) sh.getRange(2, 1, keep.length, 4).setValues(keep);
+}
+
 function doGet() {
   return json({ ok: true, app: 'gumla', tabs: Object.keys(TABS) });
 }
