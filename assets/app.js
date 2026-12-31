@@ -9,7 +9,7 @@ function load() {
   const base = {
     lessons: {}, tasks: {}, unlock: false, lastDay: null, streak: 0, clips: [],
     words: null, typing: { best: {}, runs: [] }, listen: { correct: 0, total: 0 },
-    theme: "light", sheetUrl: "", seedVersion: 1,
+    theme: "light", sheetUrl: (typeof SHEET_URL === "string" ? SHEET_URL : ""), seedVersion: 1,
     account: null, study: [], stats: { words: 0, sentences: 0 }
   };
   try {
@@ -18,6 +18,7 @@ function load() {
     s.lessons = raw.lessons || {};
     s.tasks = raw.tasks || {};
     s.clips = raw.clips || [];
+    s.sheetUrl = (raw.sheetUrl && String(raw.sheetUrl).trim()) ? raw.sheetUrl : (typeof SHEET_URL === "string" ? SHEET_URL : "");
     s.typing = Object.assign({ best: {}, runs: [] }, raw.typing || {});
     s.listen = Object.assign({ correct: 0, total: 0 }, raw.listen || {});
     s.stats = Object.assign({ words: 0, sentences: 0 }, raw.stats || {});
